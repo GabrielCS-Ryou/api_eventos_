@@ -1,26 +1,29 @@
+from sqlmodel import Session, select
 from domain.modelos_eventos import Evento
 
+class EventoRepository:
+    def __init__(self, session: Session):
+        self.session = session
 
-class EventoRepository():
-    # Conversa com BD
+    def adicionar(self, evento: Evento):
+        self.session.add(evento)
+        self.session.commit()
+        self.session.refresh(evento)
+        return evento
 
-    def __init__(self):
-        self.eventos = [
-            Evento(id=1,
-                   nome='CasaCor 2026',
-                   data_inicio='01/04/2026',
-                   data_fim='30/06/2026',
-                   endereco='Praça da Liberdade/Centro - Teresina/PI'),
-            Evento(id=2,
-                   nome='Maratona de Programação 2026',
-                   data_inicio='17/09/2026',
-                   data_fim='16/09/2026',
-                   endereco='IFPI - Teresina/CENTRAL')
-        ]
+    def listar(self, dono_id: int):
+        return self.session.exec(select(Evento).where(Evento.dono_id == dono_id)).all()
 
-    def all(self):
-        return self.eventos
+    def editar(self, evento: Evento):
+        self.session.add(evento)
+        self.session.commit()
+        self.session.refresh(evento)
+        return evento
 
-    def create(self, novo: Evento):
-        self.eventos.append(novo)
-        return novo
+    def remover(self, evento_id: int, dono_id: int):
+        evento = self.session.get(Evento, evento_id)
+        if evento and evento.dono_id == dono_id:
+            self.session.delete(evento)
+            self.session.commit()
+            return True
+        return False

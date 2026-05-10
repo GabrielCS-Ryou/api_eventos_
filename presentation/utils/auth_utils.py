@@ -5,7 +5,7 @@ from fastapi import Depends, HTTPException, status
 from domain.modelos_autenticacao import UsuarioBasico
 from fastapi.security import OAuth2PasswordBearer
 
-from infrastruture import jwt_provider
+from infrastructure import jwt_provider
 from persistence.autenticacao_repository import AutenticacaoRepository
 from persistence.sqlmodel_autenticacao_repository import SQLModelAutenticacaoRepository
 from persistence.utils_db import get_engine
